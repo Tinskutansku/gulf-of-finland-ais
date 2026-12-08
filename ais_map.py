@@ -97,7 +97,7 @@ def normalize_destination(raw):
     s = re.sub(r"[^A-Z]", "", last.upper())
     if not s:
         return "Missing", ""
-    if "FORORDER" in s:
+    if "FORORDER" in s or "TOORDER" in s:
         return "Not stated", "For orders"
     for key, country, port in KEYWORDS:
         if key in s:
